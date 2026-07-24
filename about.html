@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn about Verdant Properties — experienced, responsive property management in Fayetteville, NC serving landlords and tenants alike.">
+  <title>About Us — Verdant Properties</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px; line-height: 1.65; color: #2a2a2a; background: #fafaf8; overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    :root {
+      --clr-bg: #fafaf8; --clr-surface: #ffffff; --clr-ink: #1a1a1a; --clr-muted: #6b6b6b;
+      --clr-border: #e8e5df; --clr-accent: #0d7d7a; --clr-accent-light: #e6f4f3;
+      --clr-accent-dark: #0a5c59; --clr-warm: #f5f0eb; --clr-cta: #c43d32; --clr-cta-hover: #a62e25;
+      --ff-display: 'DM Serif Display', Georgia, serif; --ff-body: 'DM Sans', -apple-system, sans-serif;
+      --max-width: 1180px; --radius: 10px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06); --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.10); --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    .show-mobile { display: none !important; }
+    .hide-mobile { display: block !important; }
+
+    /* ── Header ── */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(250,250,248,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent; transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .site-header.scrolled { border-bottom-color: var(--clr-border); box-shadow: var(--shadow-sm); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; max-width: var(--max-width); margin: 0 auto; padding: 16px 24px; }
+    .logo { font-family: var(--ff-display); font-size: 1.5rem; color: var(--clr-ink); letter-spacing: -0.01em; }
+    .logo span { color: var(--clr-accent); }
+    .logo:hover { color: var(--clr-accent); }
+    .main-nav { display: flex; align-items: center; gap: 32px; }
+    .main-nav a { font-size: 0.9375rem; font-weight: 500; color: var(--clr-muted); transition: color var(--transition); position: relative; }
+    .main-nav a:hover, .main-nav a:focus { color: var(--clr-ink); }
+    .main-nav a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--clr-accent); transition: width var(--transition); }
+    .main-nav a:hover::after, .main-nav a.active::after { width: 100%; }
+    .main-nav .btn { padding: 10px 24px; font-size: 0.875rem; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--clr-ink); border-radius: 2px; transition: opacity var(--transition), transform var(--transition); }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .main-nav { position: fixed; top: 0; right: 0; width: min(320px, 85vw); height: 100dvh; background: var(--clr-surface); flex-direction: column; padding: 80px 32px 32px; gap: 24px; box-shadow: var(--shadow-lg); transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); z-index: 200; }
+      .main-nav.open { transform: translateX(0); }
+      .main-nav a { font-size: 1.125rem; }
+      .nav-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 150; }
+      .nav-overlay.open { display: block; }
+    }
+
+    /* ── Buttons ── */
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; font-family: var(--ff-body); font-size: 0.9375rem; font-weight: 600; border: 2px solid transparent; border-radius: var(--radius); cursor: pointer; transition: all var(--transition); text-align: center; line-height: 1; }
+    .btn:focus-visible { outline: 3px solid var(--clr-accent); outline-offset: 3px; }
+    .btn-primary { background: var(--clr-accent); color: #fff; border-color: var(--clr-accent); }
+    .btn-primary:hover { background: var(--clr-accent-dark); border-color: var(--clr-accent-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn-secondary { background: transparent; color: var(--clr-ink); border-color: var(--clr-border); }
+    .btn-secondary:hover { border-color: var(--clr-accent); color: var(--clr-accent); }
+    .btn-cta { background: var(--clr-cta); color: #fff; border-color: var(--clr-cta); font-size: 1rem; padding: 16px 36px; }
+    .btn-cta:hover { background: var(--clr-cta-hover); border-color: var(--clr-cta-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+    /* ── Hero ── */
+    .hero { padding: 160px 0 100px; background: var(--clr-bg); position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -30%; right: -15%; width: 60%; height: 60%; background: radial-gradient(circle, rgba(13,125,122,0.05) 0%, transparent 70%); pointer-events: none; }
+    .hero-content { max-width: 720px; position: relative; z-index: 1; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 600; color: var(--clr-accent); background: var(--clr-accent-light); padding: 6px 14px; border-radius: 100px; margin-bottom: 24px; letter-spacing: 0.02em; text-transform: uppercase; }
+    .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--clr-accent); border-radius: 50%; }
+    .hero h1 { font-family: var(--ff-display); font-size: clamp(2.5rem, 4.5vw, 3.5rem); font-weight: 400; line-height: 1.12; color: var(--clr-ink); letter-spacing: -0.02em; margin-bottom: 20px; }
+    .hero-sub { font-size: 1.125rem; line-height: 1.7; color: var(--clr-muted); max-width: 540px; margin-bottom: 36px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* ── Sections ── */
+    .section { padding: 100px 0; }
+    .section-alt { background: var(--clr-surface); }
+    .section-warm { background: var(--clr-warm); }
+    .section-label { font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--clr-accent); margin-bottom: 12px; }
+    .section-title { font-family: var(--ff-display); font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 400; line-height: 1.2; color: var(--clr-ink); margin-bottom: 16px; letter-spacing: -0.01em; }
+    .section-desc { font-size: 1.0625rem; line-height: 1.7; color: var(--clr-muted); max-width: 600px; margin-bottom: 48px; }
+
+    /* ── Team Grid ── */
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+    .team-card { text-align: center; background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius); padding: 40px 28px; transition: all var(--transition); }
+    .team-card:hover { box-shadow: var(--shadow-lg); border-color: transparent; transform: translateY(-2px); }
+    .team-avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--clr-warm); margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .team-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .team-card h3 { font-family: var(--ff-display); font-size: 1.125rem; color: var(--clr-ink); margin-bottom: 4px; }
+    .team-card .role { font-size: 0.875rem; color: var(--clr-accent); font-weight: 600; margin-bottom: 12px; }
+    .team-card p { font-size: 0.9375rem; color: var(--clr-muted); line-height: 1.6; }
+
+    /* ── Values ── */
+    .values-list { display: flex; flex-direction: column; gap: 32px; max-width: 700px; }
+    .value-item { display: flex; gap: 20px; align-items: flex-start; }
+    .value-num { font-family: var(--ff-display); font-size: 2.5rem; color: var(--clr-accent); line-height: 1; min-width: 40px; padding-top: 4px; }
+    .value-content h3 { font-family: var(--ff-display); font-size: 1.25rem; color: var(--clr-ink); margin-bottom: 8px; }
+    .value-content p { color: var(--clr-muted); font-size: 0.9375rem; line-height: 1.65; }
+
+    /* ── Stats ── */
+    .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 32px; text-align: center; padding: 48px 0; }
+    .stat-number { font-family: var(--ff-display); font-size: clamp(2rem, 3vw, 2.75rem); color: var(--clr-accent); line-height: 1; margin-bottom: 8px; }
+    .stat-label { font-size: 0.875rem; color: var(--clr-muted); font-weight: 500; }
+
+    /* ── CTA ── */
+    .cta-section { text-align: center; padding: 100px 0; background: var(--clr-ink); color: #fff; }
+    .cta-section .section-title { color: #fff; }
+    .cta-section .section-desc { color: rgba(255,255,255,0.7); margin: 0 auto 36px; }
+
+    /* ── Footer ── */
+    .site-footer { background: var(--clr-ink); color: rgba(255,255,255,0.65); padding: 60px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand .logo { color: #fff; margin-bottom: 12px; display: inline-block; }
+    .footer-brand p { font-size: 0.875rem; line-height: 1.6; max-width: 280px; }
+    .footer-col h4 { font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; margin-bottom: 16px; }
+    .footer-col a { display: block; font-size: 0.9375rem; color: rgba(255,255,255,0.6); padding: 4px 0; transition: color var(--transition); }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.8125rem; }
+    .footer-socials { display: flex; gap: 16px; }
+    .footer-socials a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); transition: all var(--transition); }
+    .footer-socials a:hover { background: var(--clr-accent); color: #fff; }
+    .footer-socials svg { width: 16px; height: 16px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+      .fade-in.visible { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--clr-bg); }
+    ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+    * { scrollbar-color: #ccc var(--clr-bg); scrollbar-width: thin; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader" role="banner">
+    <div class="header-inner container">
+      <a href="index.html" class="logo" aria-label="Verdant Properties home">Verdant<span>Properties</span></a>
+      <nav class="main-nav" id="mainNav" role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="landlord.html">Landlords</a>
+        <a href="tenant.html">Tenants</a>
+        <a href="listings.html">Listings</a>
+        <a href="contact.html" class="btn btn-primary">Contact Us</a>
+      </nav>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+  <main id="mainContent">
+
+    <!-- ── Hero ── -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-content fade-in">
+          <div class="hero-tag">Who We Are</div>
+          <h1 id="hero-heading">A Local Team Committed to Making Property Management Simple</h1>
+          <p class="hero-sub">We've been managing properties in Fayetteville, NC for over 15 years. Our goal is straightforward: be the property management company you actually want to work with — responsive, honest, and thorough.</p>
+          <div class="hero-actions">
+            <a href="contact.html" class="btn btn-cta">Get In Touch</a>
+            <a href="listings.html" class="btn btn-secondary">Browse Listings</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Our Story ── -->
+    <section class="section" aria-labelledby="story-heading">
+      <div class="container">
+        <div class="fade-in">
+          <p class="section-label">Our Story</p>
+          <h2 class="section-title" id="story-heading">Built on Trust, Driven by Care</h2>
+        </div>
+        <div class="split-row" style="gap:60px; align-items:center;">
+          <div class="split-visual fade-in" style="background:var(--clr-warm);aspect-ratio:4/3;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;">
+            <svg width="60%" viewBox="0 0 200 150" fill="none"><rect x="15" y="35" width="170" height="100" rx="4" stroke="#0d7d7a" stroke-width="1.5" opacity="0.4"/><path d="M60 80 L85 60 L110 75 L140 55" stroke="#0d7d7a" stroke-width="1.5" opacity="0.6" fill="none"/><circle cx="60" cy="80" r="3" fill="#0d7d7a" opacity="0.5"/><circle cx="85" cy="60" r="3" fill="#0d7d7a" opacity="0.5"/><circle cx="110" cy="75" r="3" fill="#0d7d7a" opacity="0.5"/><circle cx="140" cy="55" r="3" fill="#0d7d7a" opacity="0.5"/></svg>
+          </div>
+          <div class="split-content fade-in">
+            <p>Verdant Properties started with a simple observation: landlords deserve better than a company that disappears between rent checks, and renters deserve better than a landlord who never responds.</p>
+            <p>We built our business around one principle — <strong>we answer the phone when you need help</strong>. Whether it's a midnight maintenance emergency, a tenant question about the lease, or advice on pricing strategy, we're here.</p>
+            <p>Today we manage over 500 units across Fayetteville and surrounding communities, and our reputation has been built almost entirely on referrals from the landlords and tenants we serve.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Values ── -->
+    <section class="section section-alt" aria-labelledby="values-heading">
+      <div class="container">
+        <div class="fade-in">
+          <p class="section-label">Our Values</p>
+          <h2 class="section-title" id="values-heading">What Drives Us</h2>
+        </div>
+        <div class="values-list">
+          <div class="value-item fade-in">
+            <div class="value-num">01</div>
+            <div class="value-content">
+              <h3>Responsiveness</h3>
+              <p>We don't let calls go to voicemail or emails sit unanswered. When you reach out, a real person responds — quickly.</p>
+            </div>
+          </div>
+          <div class="value-item fade-in">
+            <div class="value-num">02</div>
+            <div class="value-content">
+              <h3>Transparency</h3>
+              <p>No hidden fees, no vague promises. We provide clear financial reporting and honest assessments of every situation.</p>
+            </div>
+          </div>
+          <div class="value-item fade-in">
+            <div class="value-num">03</div>
+            <div class="value-content">
+              <h3>Local Knowledge</h3>
+              <p>We know Fayetteville — its neighborhoods, its schools, its rental regulations. This local expertise benefits both landlords and tenants.</p>
+            </div>
+          </div>
+          <div class="value-item fade-in">
+            <div class="value-num">04</div>
+            <div class="value-content">
+              <h3>Integrity</h3>
+              <p>We treat every landlord's property like our own, and every tenant's home like we'd want it to be treated.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Team ── -->
+    <section class="section" aria-labelledby="team-heading">
+      <div class="container">
+        <div class="fade-in">
+          <p class="section-label">Meet the Team</p>
+          <h2 class="section-title" id="team-heading">The People Behind Verdant</h2>
+          <p class="section-desc">We're a small, focused team of property management professionals who care deeply about what we do.</p>
+        </div>
+        <div class="team-grid">
+          <div class="team-card fade-in">
+            <div class="team-avatar"><img src="MM-091124-25--281-29-4ad64ab8-723h.webp" alt="Jennifer Myrealtor" loading="lazy"></div>
+            <h3>Jennifer Myrealtor</h3>
+            <p class="role">Lead Property Manager</p>
+            <p>With over 15 years in property management, Jennifer brings deep knowledge of the Fayetteville rental market and a personal touch to every client relationship.</p>
+          </div>
+          <div class="team-card fade-in">
+            <div class="team-avatar"><img src="MM+091124-21-369h.webp" alt="Team member" loading="lazy"></div>
+            <h3>Senior Coordinator</h3>
+            <p class="role">Operations</p>
+            <p>Handles day-to-day operations, tenant communications, and maintenance scheduling to keep everything running smoothly.</p>
+          </div>
+          <div class="team-card fade-in">
+            <div class="team-avatar"><img src="Copy+of+Verdant+Properties-157w.webp" alt="Team member" loading="lazy"></div>
+            <h3>Maintenance Lead</h3>
+            <p class="role">Property Care</p>
+            <p>Our on-site maintenance expert who ensures repairs are handled quickly and properties stay in top condition.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA ── -->
+    <section class="cta-section" aria-labelledby="cta-about-heading">
+      <div class="container">
+        <p class="section-label" style="color:rgba(255,255,255,0.7);">Ready to Partner With Us?</p>
+        <h2 class="section-title" id="cta-about-heading">Let's Talk About Your Property</h2>
+        <p class="section-desc">Whether you have a property to manage or are a renter looking for your next home, we'd love to hear from you.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+          <a href="tel:(910)9226519" class="btn btn-cta">Call (910) 922-6519</a>
+          <a href="contact.html" class="btn btn-secondary">Send Us a Message</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">Verdant<span>Properties</span></div>
+          <p>Professional property management in Fayetteville, NC. Responsive, transparent, and built around your needs.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="landlord.html">For Landlords</a>
+          <a href="tenant.html">For Tenants</a>
+          <a href="listings.html">Listings</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="tel:+19109226519">(910) 922-6519</a>
+          <a href="mailto:verdantprop1@gmail.com">verdantprop1@gmail.com</a>
+          <a href="https://www.doorloop.com/?utm_source=client-websites&utm_campaign=footer-link&utm_medium=referral" target="_blank" rel="noopener noreferrer">DoorLoop Portal</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Verdant Properties. All rights reserved.</span>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/profile.php?id=61568120027962" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/jennifer.myrealtor/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var header = document.getElementById('siteHeader');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 10) header.classList.add('scrolled'); else header.classList.remove('scrolled');
+      }, { passive: true });
+      var hamburger = document.getElementById('hamburgerBtn');
+      var nav = document.getElementById('mainNav');
+      var overlay = document.getElementById('navOverlay');
+      function openNav() { nav.classList.add('open'); overlay.classList.add('open'); hamburger.setAttribute('aria-expanded','true'); hamburger.setAttribute('aria-label','Close menu'); document.body.style.overflow='hidden'; }
+      function closeNav() { nav.classList.remove('open'); overlay.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); hamburger.setAttribute('aria-label','Open menu'); document.body.style.overflow=''; }
+      hamburger.addEventListener('click', function() { if(nav.classList.contains('open')) closeNav(); else openNav(); });
+      overlay.addEventListener('click', closeNav);
+      nav.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeNav); });
+      document.addEventListener('keydown', function(e) { if(e.key==='Escape' && nav.classList.contains('open')) closeNav(); });
+      var faders = document.querySelectorAll('.fade-in');
+      if(faders.length && 'IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }); }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+        faders.forEach(function(el) { obs.observe(el); });
+      } else { faders.forEach(function(el) { el.classList.add('visible'); }); }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Verdant Properties — property management in Fayetteville, NC. Call (910) 922-6519 or fill out the form below.">
+  <title>Contact Us — Verdant Properties</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.65; color: #2a2a2a; background: #fafaf8; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    :root {
+      --clr-bg: #fafaf8; --clr-surface: #ffffff; --clr-ink: #1a1a1a; --clr-muted: #6b6b6b;
+      --clr-border: #e8e5df; --clr-accent: #0d7d7a; --clr-accent-light: #e6f4f3;
+      --clr-accent-dark: #0a5c59; --clr-warm: #f5f0eb; --clr-cta: #c43d32; --clr-cta-hover: #a62e25;
+      --ff-display: 'DM Serif Display', Georgia, serif; --ff-body: 'DM Sans', -apple-system, sans-serif;
+      --max-width: 1180px; --radius: 10px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06); --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.10); --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+    .show-mobile { display: none !important; }
+    .hide-mobile { display: block !important; }
+
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(250,250,248,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color var(--transition), box-shadow var(--transition); }
+    .site-header.scrolled { border-bottom-color: var(--clr-border); box-shadow: var(--shadow-sm); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; max-width: var(--max-width); margin: 0 auto; padding: 16px 24px; }
+    .logo { font-family: var(--ff-display); font-size: 1.5rem; color: var(--clr-ink); letter-spacing: -0.01em; }
+    .logo span { color: var(--clr-accent); }
+    .main-nav { display: flex; align-items: center; gap: 32px; }
+    .main-nav a { font-size: 0.9375rem; font-weight: 500; color: var(--clr-muted); transition: color var(--transition); position: relative; }
+    .main-nav a:hover { color: var(--clr-ink); }
+    .main-nav a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--clr-accent); transition: width var(--transition); }
+    .main-nav a:hover::after { width: 100%; }
+    .main-nav .btn { padding: 10px 24px; font-size: 0.875rem; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--clr-ink); border-radius: 2px; }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .main-nav { position: fixed; top: 0; right: 0; width: min(320px, 85vw); height: 100dvh; background: var(--clr-surface); flex-direction: column; padding: 80px 32px 32px; gap: 24px; box-shadow: var(--shadow-lg); transform: translateX(100%); transition: transform 0.35s ease; z-index: 200; }
+      .main-nav.open { transform: translateX(0); }
+      .main-nav a { font-size: 1.125rem; }
+      .nav-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 150; }
+      .nav-overlay.open { display: block; }
+    }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; font-family: var(--ff-body); font-size: 0.9375rem; font-weight: 600; border: 2px solid transparent; border-radius: var(--radius); cursor: pointer; transition: all var(--transition); text-align: center; line-height: 1; }
+    .btn:focus-visible { outline: 3px solid var(--clr-accent); outline-offset: 3px; }
+    .btn-primary { background: var(--clr-accent); color: #fff; border-color: var(--clr-accent); }
+    .btn-primary:hover { background: var(--clr-accent-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn-cta { background: var(--clr-cta); color: #fff; border-color: var(--clr-cta); font-size: 1rem; padding: 16px 36px; }
+    .btn-cta:hover { background: var(--clr-cta-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn-secondary { background: transparent; color: var(--clr-ink); border-color: var(--clr-border); }
+    .btn-secondary:hover { border-color: var(--clr-accent); color: var(--clr-accent); }
+
+    .hero { padding: 160px 0 100px; background: var(--clr-bg); position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -30%; right: -15%; width: 60%; height: 60%; background: radial-gradient(circle, rgba(13,125,122,0.05) 0%, transparent 70%); pointer-events: none; }
+    .hero-content { max-width: 720px; position: relative; z-index: 1; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 600; color: var(--clr-accent); background: var(--clr-accent-light); padding: 6px 14px; border-radius: 100px; margin-bottom: 24px; text-transform: uppercase; }
+    .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--clr-accent); border-radius: 50%; }
+    .hero h1 { font-family: var(--ff-display); font-size: clamp(2.5rem, 4.5vw, 3.5rem); font-weight: 400; line-height: 1.12; color: var(--clr-ink); letter-spacing: -0.02em; margin-bottom: 20px; }
+    .hero-sub { font-size: 1.125rem; line-height: 1.7; color: var(--clr-muted); max-width: 540px; margin-bottom: 36px; }
+
+    .section { padding: 100px 0; }
+    .section-alt { background: var(--clr-surface); }
+    .section-warm { background: var(--clr-warm); }
+    .section-label { font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--clr-accent); margin-bottom: 12px; }
+    .section-title { font-family: var(--ff-display); font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 400; line-height: 1.2; color: var(--clr-ink); margin-bottom: 16px; letter-spacing: -0.01em; }
+    .section-desc { font-size: 1.0625rem; line-height: 1.7; color: var(--clr-muted); max-width: 600px; margin-bottom: 48px; }
+
+    .split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    @media (max-width: 768px) { .split-row { grid-template-columns: 1fr; gap: 40px; } }
+
+    /* ── Form ── */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .form-grid .full-width { grid-column: 1 / -1; }
+    @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group label { font-size: 0.875rem; font-weight: 600; color: var(--clr-ink); }
+    .form-group input, .form-group select, .form-group textarea {
+      font-family: var(--ff-body); font-size: 0.9375rem; padding: 14px 16px;
+      border: 1px solid var(--clr-border); border-radius: 8px; background: var(--clr-surface);
+      color: var(--clr-ink); transition: border-color var(--transition), box-shadow var(--transition); outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--clr-accent); box-shadow: 0 0 0 3px rgba(13,125,122,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-feedback {
+      margin-top: 16px; padding: 16px; border-radius: 8px; font-size: 0.9375rem; display: none;
+    }
+    .form-feedback.success { display: block; background: var(--clr-accent-light); color: var(--clr-accent-dark); border: 1px solid rgba(13,125,122,0.2); }
+
+    /* ── Contact Info ── */
+    .contact-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 48px; }
+    .contact-card { display: flex; align-items: flex-start; gap: 14px; padding: 20px; background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius); }
+    .contact-card .icon-wrap { flex-shrink: 0; width: 40px; height: 40px; background: var(--clr-accent-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .contact-card .icon-wrap svg { width: 20px; height: 20px; color: var(--clr-accent); }
+    .contact-card h4 { font-size: 0.875rem; font-weight: 600; color: var(--clr-muted); margin-bottom: 4px; }
+    .contact-card p, .contact-card a { font-size: 0.9375rem; color: var(--clr-ink); font-weight: 500; }
+
+    /* ── Map placeholder ── */
+    .map-placeholder {
+      width: 100%; aspect-ratio: 16/7; background: var(--clr-warm); border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center; margin-top: 24px;
+      border: 1px solid var(--clr-border);
+    }
+    .map-placeholder span { font-size: 0.875rem; color: var(--clr-muted); }
+
+    .cta-section { text-align: center; padding: 100px 0; background: var(--clr-ink); color: #fff; }
+    .cta-section .section-title { color: #fff; }
+    .cta-section .section-desc { color: rgba(255,255,255,0.7); margin: 0 auto 36px; }
+
+    .site-footer { background: var(--clr-ink); color: rgba(255,255,255,0.65); padding: 60px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand .logo { color: #fff; margin-bottom: 12px; display: inline-block; }
+    .footer-brand p { font-size: 0.875rem; line-height: 1.6; max-width: 280px; }
+    .footer-col h4 { font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; margin-bottom: 16px; }
+    .footer-col a { display: block; font-size: 0.9375rem; color: rgba(255,255,255,0.6); padding: 4px 0; transition: color var(--transition); }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.8125rem; }
+    .footer-socials { display: flex; gap: 16px; }
+    .footer-socials a { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); transition: all var(--transition); }
+    .footer-socials a:hover { background: var(--clr-accent); color: #fff; }
+    .footer-socials svg { width: 16px; height: 16px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+      .fade-in.visible { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--clr-bg); }
+    ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+    * { scrollbar-color: #ccc var(--clr-bg); scrollbar-width: thin; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader" role="banner">
+    <div class="header-inner container">
+      <a href="index.html" class="logo" aria-label="Verdant Properties home">Verdant<span>Properties</span></a>
+      <nav class="main-nav" id="mainNav" role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="landlord.html">Landlords</a>
+        <a href="tenant.html">Tenants</a>
+        <a href="listings.html">Listings</a>
+        <a href="contact.html" class="btn btn-primary">Contact Us</a>
+      </nav>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+  <main id="mainContent">
+
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-content fade-in">
+          <div class="hero-tag">Get In Touch</div>
+          <h1 id="hero-heading">Let's Start a Conversation</h1>
+          <p class="hero-sub">Have a property to manage or looking for your next rental? We'd love to hear from you. Call us or fill out the form — we respond to everything.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="split-row">
+          <div class="fade-in">
+            <p class="section-label">Send a Message</p>
+            <h2 class="section-title" id="contact-heading">Contact Form</h2>
+            <form id="contactForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="name">Full Name <span aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name">
+                </div>
+                <div class="form-group">
+                  <label for="email">Email Address <span aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" required placeholder="you@example.com" autocomplete="email">
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone Number</label>
+                  <input type="tel" id="phone" name="phone" placeholder="(910) 555-0123">
+                </div>
+                <div class="form-group">
+                  <label for="type">I Am A...</label>
+                  <select id="type" name="type">
+                    <option value="">Select one...</option>
+                    <option value="landlord">Landlord</option>
+                    <option value="tenant">Tenant</option>
+                    <option value="both">Both</option>
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label for="message">Let Us Know How We Can Help</label>
+                  <textarea id="message" name="message" placeholder="Tell us about your property, your rental needs, or just say hello..."></textarea>
+                </div>
+                <div class="form-group full-width">
+                  <button type="submit" class="btn btn-primary" style="width:100%">Send Message</button>
+                </div>
+              </div>
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="fade-in" style="padding-top:16px;">
+            <div class="contact-info">
+              <div class="contact-card">
+                <div class="icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/><path d="M15 7a4 4 0 0 1 4 4"/></svg>
+                </div>
+                <div><h4>Phone</h4><a href="tel:+19109226519">(910) 922-6519</a></div>
+              </div>
+              <div class="contact-card">
+                <div class="icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </div>
+                <div><h4>Email</h4><a href="mailto:verdantprop1@gmail.com">verdantprop1@gmail.com</a></div>
+              </div>
+              <div class="contact-card">
+                <div class="icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div><h4>Location</h4><p>Fayetteville, NC</p></div>
+              </div>
+              <div class="contact-card">
+                <div class="icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div><h4>Office Hours</h4><p>Mon–Fri, 8 AM – 6 PM</p></div>
+              </div>
+            </div>
+            <div class="map-placeholder">
+              <span>Map placeholder — Fayetteville, NC office location</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="cta-contact">
+      <div class="container">
+        <p class="section-label" style="color:rgba(255,255,255,0.7);">Still Have Questions?</p>
+        <h2 class="section-title" id="cta-contact">Give Us a Call</h2>
+        <p class="section-desc">We answer the phone when you need help with your rental. That's our promise.</p>
+        <a href="tel:(910) 922-6519" class="btn btn-cta">Call (910) 922-6519</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">Verdant<span>Properties</span></div>
+          <p>Professional property management in Fayetteville, NC. Responsive, transparent, and built around your needs.</p>
+        </div>
+        <div class="footer-col"><h4>Pages</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="landlord.html">Landlords</a><a href="tenant.html">Tenants</a><a href="listings.html">Listings</a></div>
+        <div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Contact</h4><a href="tel:+19109226519">(910) 922-6519</a><a href="mailto:verdantprop1@gmail.com">verdantprop1@gmail.com</a><a href="https://www.doorloop.com/?utm_source=client-websites&utm_campaign=footer-link&utm_medium=referral" target="_blank" rel="noopener noreferrer">DoorLoop Portal</a></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2026 Verdant Properties. All rights reserved.</span>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/profile.php?id=61568120027962" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.instagram.com/jennifer.myrealtor/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      var header = document.getElementById('siteHeader');
+      window.addEventListener('scroll', function() { if(window.scrollY > 10) header.classList.add('scrolled'); else header.classList.remove('scrolled'); }, { passive: true });
+      var hamburger = document.getElementById('hamburgerBtn');
+      var nav = document.getElementById('mainNav');
+      var overlay = document.getElementById('navOverlay');
+      function openNav() { nav.classList.add('open'); overlay.classList.add('open'); hamburger.setAttribute('aria-expanded','true'); hamburger.setAttribute('aria-label','Close menu'); document.body.style.overflow='hidden'; }
+      function closeNav() { nav.classList.remove('open'); overlay.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); hamburger.setAttribute('aria-label','Open menu'); document.body.style.overflow=''; }
+      hamburger.addEventListener('click', function() { if(nav.classList.contains('open')) closeNav(); else openNav(); });
+      overlay.addEventListener('click', closeNav);
+      nav.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeNav); });
+      document.addEventListener('keydown', function(e) { if(e.key==='Escape' && nav.classList.contains('open')) closeNav(); });
+      var faders = document.querySelectorAll('.fade-in');
+      if(faders.length && 'IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function(entries) { entries.forEach(function(e) { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }); }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+        faders.forEach(function(el) { obs.observe(el); });
+      } else { faders.forEach(function(el) { el.classList.add('visible'); }); }
+      var form = document.getElementById('contactForm');
+      var feedback = document.getElementById('formFeedback');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          var name = document.getElementById('name');
+          var email = document.getElementById('email');
+          var valid = true;
+          feedback.className = 'form-feedback'; feedback.textContent = '';
+          if (!name.value.trim()) { name.style.borderColor = '#c43d32'; valid = false; } else { name.style.borderColor = ''; }
+          if (!email.value.trim() || !email.value.includes('@')) { email.style.borderColor = '#c43d32'; valid = false; } else { email.style.borderColor = ''; }
+          if (!valid) {
+            feedback.style.display = 'block'; feedback.style.background = '#fef2f2'; feedback.style.color = '#991b1b'; feedback.style.border = '1px solid #fecaca';
+            feedback.textContent = 'Please fill in the required fields correctly.';
+            return;
+          }
+          feedback.className = 'form-feedback success'; feedback.style.display = 'block';
+          feedback.textContent = "Thanks! We'll get back to you within one business day.";
+          form.reset();
+          form.querySelectorAll('input, textarea').forEach(function(inp) { inp.style.borderColor = ''; });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
